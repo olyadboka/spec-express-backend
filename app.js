@@ -6,9 +6,9 @@ requires("dotenv");
 
 const app = express();
 app.use(express.json());
-app.use(errorMiddleware);
 
-app.use("users", userRoute);
+app.use("/users", userRoute);
+app.use(errorMiddleware);
 
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
